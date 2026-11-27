@@ -19,9 +19,7 @@
     body.open main { display: flex; flex-direction: column; animation: appear .7s both; }
     .pages { flex: 1; }
     .story-page { display: none; min-height: min(72svh, 740px); padding: 1rem .5rem; }
-    .story-page.active { display: flex; flex-direction: column; justify-content: center; }
-    .story-page.active.enter-from-right { animation: pageFromRight .45s ease both; }
-    .story-page.active.enter-from-left { animation: pageFromLeft .45s ease both; }
+    .story-page.active { display: flex; flex-direction: column; justify-content: center; animation: appear .4s both; }
     .page-title { margin: 0 0 1rem; color: #bd647d; font-size: clamp(1.8rem, 6vw, 2.8rem); }
     .page-nav { display: flex; align-items: center; justify-content: center; gap: clamp(.5rem, 3vw, 1.5rem); padding: 1rem 0 .5rem; }
     .page-nav button { min-height: 44px; padding: .65rem 1rem; border: 0; border-radius: 999px; background: #e9889d; color: white; font: bold .95rem Arial, sans-serif; cursor: pointer; box-shadow: 0 4px 12px #b85b7033; }
@@ -45,20 +43,17 @@
     .letter-section h2 { color: #bd647d; font-size: clamp(1.7rem, 5vw, 2.2rem); }
     .envelope-wrap { position: relative; width: min(100%, 560px); height: clamp(300px, 62vw, 350px); margin: 2rem auto 0; overflow: hidden; border: 8px solid #fff9f5; border-radius: 18px; background: linear-gradient(145deg, #f8b5c2, #ed91a7); box-shadow: 0 18px 38px #98546a2e; }
     .envelope { position: absolute; inset: 0; background: linear-gradient(145deg, #f8b5c2, #ed91a7); }
-    .letter { position: absolute; z-index: 1; top: 14px; bottom: 14px; left: 5%; width: 90%; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; padding: 1.25rem; border: 1px solid #f6e8df; border-radius: 12px; background: #fffdf8; box-shadow: 0 5px 16px #82515a24; text-align: left; line-height: 1.65; transform: translateY(calc(100% + 20px)); transition: transform .7s cubic-bezier(.2,.8,.2,1) .15s; }
-    .letter p { padding-top: 2rem; }
+    .letter { position: absolute; z-index: 1; top: 14px; bottom: 14px; left: 5%; width: 90%; overflow-y: auto; padding: 1.25rem; border: 1px solid #f6e8df; border-radius: 12px; background: #fffdf8; box-shadow: 0 5px 16px #82515a24; text-align: left; line-height: 1.65; transform: translateY(calc(100% + 20px)); transition: transform .7s cubic-bezier(.2,.8,.2,1) .15s; }
     .letter p { margin: 0; white-space: pre-line; font-size: 1rem; }
     .envelope-pocket { position: absolute; z-index: 2; inset: 0; background: linear-gradient(145deg, #f7a9ba, #f4a1b4); clip-path: polygon(0 100%, 0 0, 50% 58%, 100% 0, 100% 100%); pointer-events: none; }
     .envelope-flap { position: absolute; z-index: 3; top: 0; left: 0; width: 100%; height: 58%; background: linear-gradient(155deg, #ffd8d5, #f8c1c8); clip-path: polygon(0 0, 100% 0, 50% 76%); transform-origin: top; transition: transform .6s ease, opacity .4s ease; }
     .seal { position: absolute; z-index: 4; left: 50%; top: 41%; display: grid; width: 48px; height: 48px; place-items: center; border: 3px solid #ffe6e3; border-radius: 50%; background: linear-gradient(145deg, #e987a0, #cd607e); color: white; font-size: 1.35rem; box-shadow: 0 4px 10px #8b435744; transform: translate(-50%, -50%); transition: opacity .25s, transform .25s; }
     .envelope-button { position: absolute; inset: 0; z-index: 5; border: 0; border-radius: inherit; background: transparent; color: transparent; font-size: 0; cursor: pointer; }
-    .letter-close { position: sticky; z-index: 2; top: 0; float: right; width: 36px; height: 36px; margin: -1rem -1rem 0 0; border: 0; border-radius: 50%; background: #e9889d; color: white; font: 1.3rem Arial, sans-serif; cursor: pointer; }
     .envelope-button:focus-visible { outline: 3px solid #a95069; outline-offset: 5px; border-radius: 12px; }
     .envelope-hint { margin: .5rem 0 0; color: #a9526c; font: 1rem Arial, sans-serif; }
     .envelope-wrap.open .letter { z-index: 4; transform: translateY(0); }
     .envelope-wrap.open .envelope-flap { transform: translateY(-105%); opacity: .7; }
     .envelope-wrap.open .seal { opacity: 0; transform: translate(-50%, -50%) scale(.7); pointer-events: none; }
-    .envelope-wrap.open .envelope-button { pointer-events: none; }
     .cake-card { position: relative; margin: 2.5rem auto; padding: 1.6rem 1.2rem 1.8rem; max-width: 520px; overflow: hidden; border: 1px solid #fff; border-radius: 28px; background: linear-gradient(145deg, #fffdfb, #fff0ee); box-shadow: 0 15px 40px #bd647d22; }
     .cake-card::before, .cake-card::after { position: absolute; content: "✦  ·  ✧  ·  ✦"; color: #eab0bd; font-size: 1.1rem; letter-spacing: .5rem; opacity: .7; }
     .cake-card::before { top: 1rem; left: 1rem; }.cake-card::after { right: 1rem; bottom: 1rem; }
@@ -81,8 +76,6 @@
     @keyframes bob { 50% { transform: translateY(-10px) rotate(3deg); } }
     @keyframes float { 50% { transform: translateY(-13px) rotate(5deg); } }
     @keyframes appear { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-    @keyframes pageFromRight { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes pageFromLeft { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: translateX(0); } }
     @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .8; } }
     @keyframes flicker { from { opacity: .82; scale: .94; } to { opacity: 1; scale: 1.06; } }
     @media (max-width: 520px) { .photos { gap: .45rem; }.photos img { border-width: 3px; border-radius: 12px; }.greeting { padding-top: 2rem; }.b1 { left: 0; }.b2 { right: 0; } }
@@ -110,7 +103,7 @@
     </header>
 
     <section class="love">
-      <button class="heart" id="heart" aria-label="Show a reason I love you">💗 Give me a reason</button>
+      <button class="heart" id="heart" aria-label="Show the three reasons I love you">💗 3 reasons why I love you</button>
       <p class="reason" id="reason" aria-live="polite">Tap for a little reminder of how loved you are.</p>
     </section>
     </section>
@@ -144,7 +137,6 @@
       <div class="envelope-wrap" id="envelope">
         <div class="envelope" aria-hidden="true"></div>
         <article class="letter" id="birthdayLetter" aria-label="Birthday letter to Mama" aria-hidden="true">
-          <button class="letter-close" id="closeLetter" type="button" aria-label="Close the birthday letter">×</button>
           <p>Happy birthday ma, dili pud palupig imo first born uy, abi siguro ang manghud ray nay surprise hanuuu~, Happy Happy birthday to the most beautiful young lady that gave birth to a handsome man and some other children out there charot duha ka handsome uy. Thank you ma, kay thank you lang hahaha i love you! bitaw salamat sa imong sacrifice sa amoa unta tagaan pakag taas nga life ni Lord kay para maka apas paka sa akung isa ka team nga mga anak bwahahah pero ana si pisil sauna di man daw siya mag anak, ka zyrus gyud ka mangayo ug apo hahaha</p>
         </article>
         <div class="envelope-pocket" aria-hidden="true"></div>
@@ -191,12 +183,9 @@
     const pageStatus = document.querySelector("#pageStatus");
     let currentPage = 0;
     function showPage(index) {
-      const direction = index > currentPage ? "enter-from-right" : "enter-from-left";
       currentPage = Math.max(0, Math.min(index, storyPages.length - 1));
       storyPages.forEach((page, pageIndex) => {
         page.classList.toggle("active", pageIndex === currentPage);
-        page.classList.remove("enter-from-right", "enter-from-left");
-        if (pageIndex === currentPage) page.classList.add(direction);
         page.setAttribute("aria-hidden", String(pageIndex !== currentPage));
       });
       previousPage.disabled = currentPage === 0;
@@ -231,16 +220,14 @@
     lightbox.addEventListener("click", (event) => { if (event.target === lightbox) closeLightbox(); });
     document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeLightbox(); });
 
-    function toggleEnvelope() {
+    document.querySelector("#openEnvelope").addEventListener("click", () => {
       const envelope = document.querySelector("#envelope");
       const letter = document.querySelector("#birthdayLetter");
       const isOpen = envelope.classList.toggle("open");
       letter.setAttribute("aria-hidden", String(!isOpen));
       document.querySelector("#openEnvelope").setAttribute("aria-label", isOpen ? "Close the birthday letter" : "Open the birthday letter");
       document.querySelector("#envelopeHint").textContent = isOpen ? "With all my love, your firstborn 💗 (Tap to tuck it back in)" : "Tap the envelope to read your birthday message";
-    }
-    document.querySelector("#openEnvelope").addEventListener("click", toggleEnvelope);
-    document.querySelector("#closeLetter").addEventListener("click", toggleEnvelope);
+    });
 
     const wishButton = document.querySelector("#wish");
     const wishText = document.querySelector("#wishText");
