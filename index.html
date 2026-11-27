@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff3f1">
+  <title>Happy Birthday, Mom!</title>
+  <style>
+    :root { --pink: #f5a9b8; --peach: #ffd2b8; --ink: #704b57; --cream: #fffaf7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: var(--ink); font-family: Georgia, "Times New Roman", serif; background: radial-gradient(ellipse at 10% 12%, #fff 0 2px, transparent 3px), radial-gradient(ellipse at 88% 26%, #fff9 0 2px, transparent 3px), linear-gradient(145deg, #fff4f4, #fff0df); background-size: 70px 70px, 90px 90px, auto; text-align: center; }
+    button { font: inherit; color: inherit; }
+    .intro { min-height: 100svh; display: grid; place-items: center; padding: 2rem; transition: min-height .7s ease; }
+    .intro h1 { font-size: clamp(1.7rem, 5vw, 2.5rem); margin: 0 0 1.5rem; }
+    .gift-button { border: 0; background: none; cursor: pointer; font-size: clamp(6rem, 24vw, 10rem); line-height: 1; filter: drop-shadow(0 12px 10px #9a657333); animation: bob 2s ease-in-out infinite; }
+    .hint { margin: 1.2rem 0 0; font: 1rem Arial, sans-serif; }
+    main { display: none; max-width: 920px; min-height: 100svh; margin: auto; padding: 1.5rem 1.2rem 1rem; }
+    body.open .intro { display: none; }
+    body.open main { display: flex; flex-direction: column; animation: appear .7s both; }
+    .pages { flex: 1; }
+    .story-page { display: none; min-height: min(72svh, 740px); padding: 1rem .5rem; }
+    .story-page.active { display: flex; flex-direction: column; justify-content: center; }
+    .story-page.active.enter-from-right { animation: pageFromRight .45s ease both; }
+    .story-page.active.enter-from-left { animation: pageFromLeft .45s ease both; }
+    .page-title { margin: 0 0 1rem; color: #bd647d; font-size: clamp(1.8rem, 6vw, 2.8rem); }
+    .page-nav { display: flex; align-items: center; justify-content: center; gap: clamp(.5rem, 3vw, 1.5rem); padding: 1rem 0 .5rem; }
+    .page-nav button { min-height: 44px; padding: .65rem 1rem; border: 0; border-radius: 999px; background: #e9889d; color: white; font: bold .95rem Arial, sans-serif; cursor: pointer; box-shadow: 0 4px 12px #b85b7033; }
+    .page-nav button:disabled { opacity: .42; cursor: default; }
+    .page-status { min-width: 3.5rem; color: #a9526c; font: .9rem Arial, sans-serif; }
+    .greeting { position: relative; padding: 2.4rem 1rem 1rem; }
+    .greeting h1 { margin: 0; color: #bd647d; font-size: clamp(2.4rem, 8vw, 4.7rem); }
+    .greeting p { font-size: 1.2rem; }
+    .balloon { position: absolute; border: 0; padding: 0; background: transparent; font-size: clamp(2rem, 7vw, 3.2rem); cursor: pointer; animation: float 3s ease-in-out infinite; transition: transform .5s, opacity .5s; }
+    .balloon:hover { transform: scale(1.15); }.balloon.released { transform: translateY(-110vh) rotate(25deg); opacity: 0; pointer-events: none; }
+    .b1 { left: 3%; top: 8%; }.b2 { right: 4%; top: 0; animation-delay: .6s; }.b3 { right: 13%; bottom: -5%; animation-delay: 1s; }
+    .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
+    .photos img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border: 6px solid white; border-radius: 18px; box-shadow: 0 8px 22px #8e526322; cursor: zoom-in; transition: transform .25s, box-shadow .25s; }
+    .photos img:nth-child(3) { object-position: center 5%; }
+    .photos img:hover { transform: translateY(-5px) rotate(-1deg); box-shadow: 0 14px 28px #8e526333; }
+    .love { margin: 2rem auto; max-width: 540px; }
+    .heart { border: 0; border-radius: 999px; background: #e9889d; color: white; padding: .85rem 1.4rem; cursor: pointer; font: bold 1rem Arial, sans-serif; box-shadow: 0 5px 14px #b85b7033; transition: transform .15s, background .15s; }
+    .heart:hover { transform: translateY(-2px); background: #d97189; }.heart:active { transform: scale(.96); }
+    .reason { min-height: 2rem; font-size: 1.2rem; color: #a9526c; }
+    .letter-section { margin: 3rem auto 0; max-width: 700px; }
+    .letter-section h2 { color: #bd647d; font-size: clamp(1.7rem, 5vw, 2.2rem); }
+    .envelope-wrap { position: relative; width: min(100%, 560px); height: clamp(300px, 62vw, 350px); margin: 2rem auto 0; overflow: hidden; border: 8px solid #fff9f5; border-radius: 18px; background: linear-gradient(145deg, #f8b5c2, #ed91a7); box-shadow: 0 18px 38px #98546a2e; }
+    .envelope { position: absolute; inset: 0; background: linear-gradient(145deg, #f8b5c2, #ed91a7); }
+    .letter { position: absolute; z-index: 1; top: 14px; bottom: 14px; left: 5%; width: 90%; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; padding: 1.25rem; border: 1px solid #f6e8df; border-radius: 12px; background: #fffdf8; box-shadow: 0 5px 16px #82515a24; text-align: left; line-height: 1.65; transform: translateY(calc(100% + 20px)); transition: transform .7s cubic-bezier(.2,.8,.2,1) .15s; }
+    .letter p { padding-top: 2rem; }
+    .letter p { margin: 0; white-space: pre-line; font-size: 1rem; }
+    .envelope-pocket { position: absolute; z-index: 2; inset: 0; background: linear-gradient(145deg, #f7a9ba, #f4a1b4); clip-path: polygon(0 100%, 0 0, 50% 58%, 100% 0, 100% 100%); pointer-events: none; }
+    .envelope-flap { position: absolute; z-index: 3; top: 0; left: 0; width: 100%; height: 58%; background: linear-gradient(155deg, #ffd8d5, #f8c1c8); clip-path: polygon(0 0, 100% 0, 50% 76%); transform-origin: top; transition: transform .6s ease, opacity .4s ease; }
+    .seal { position: absolute; z-index: 4; left: 50%; top: 41%; display: grid; width: 48px; height: 48px; place-items: center; border: 3px solid #ffe6e3; border-radius: 50%; background: linear-gradient(145deg, #e987a0, #cd607e); color: white; font-size: 1.35rem; box-shadow: 0 4px 10px #8b435744; transform: translate(-50%, -50%); transition: opacity .25s, transform .25s; }
+    .envelope-button { position: absolute; inset: 0; z-index: 5; border: 0; border-radius: inherit; background: transparent; color: transparent; font-size: 0; cursor: pointer; }
+    .letter-close { position: sticky; z-index: 2; top: 0; float: right; width: 36px; height: 36px; margin: -1rem -1rem 0 0; border: 0; border-radius: 50%; background: #e9889d; color: white; font: 1.3rem Arial, sans-serif; cursor: pointer; }
+    .envelope-button:focus-visible { outline: 3px solid #a95069; outline-offset: 5px; border-radius: 12px; }
+    .envelope-hint { margin: .5rem 0 0; color: #a9526c; font: 1rem Arial, sans-serif; }
+    .envelope-wrap.open .letter { z-index: 4; transform: translateY(0); }
+    .envelope-wrap.open .envelope-flap { transform: translateY(-105%); opacity: .7; }
+    .envelope-wrap.open .seal { opacity: 0; transform: translate(-50%, -50%) scale(.7); pointer-events: none; }
+    .envelope-wrap.open .envelope-button { pointer-events: none; }
+    .cake-card { position: relative; margin: 2.5rem auto; padding: 1.6rem 1.2rem 1.8rem; max-width: 520px; overflow: hidden; border: 1px solid #fff; border-radius: 28px; background: linear-gradient(145deg, #fffdfb, #fff0ee); box-shadow: 0 15px 40px #bd647d22; }
+    .cake-card::before, .cake-card::after { position: absolute; content: "✦  ·  ✧  ·  ✦"; color: #eab0bd; font-size: 1.1rem; letter-spacing: .5rem; opacity: .7; }
+    .cake-card::before { top: 1rem; left: 1rem; }.cake-card::after { right: 1rem; bottom: 1rem; }
+    .cake { position: relative; width: min(280px, 78vw); height: 190px; margin: 1.1rem auto .3rem; }
+    .cake-plate { position: absolute; bottom: 3px; left: 2%; width: 96%; height: 18px; border-radius: 50%; background: linear-gradient(#fff, #f3bfd0); box-shadow: 0 8px 12px #a95a6e2b; }
+    .cake-layer { position: absolute; left: 13%; width: 74%; height: 66px; border: 3px solid #fff8f2; border-radius: 16px 16px 12px 12px; background: repeating-linear-gradient(90deg, #f49bb0 0 17px, #f7a8b8 17px 34px); box-shadow: inset 0 -12px #e9849e; }
+    .cake-layer.bottom { bottom: 15px; }.cake-layer.top { bottom: 70px; left: 20%; width: 60%; height: 58px; background: repeating-linear-gradient(90deg, #ffd0a8 0 18px, #ffddb9 18px 36px); box-shadow: inset 0 -11px #f4af96; }
+    .frosting { position: absolute; z-index: 1; bottom: 119px; left: 18%; width: 64%; height: 24px; border-radius: 14px 14px 10px 10px; background: #fff7e9; box-shadow: 0 8px 0 -2px #fff7e9, 0 14px 0 -7px #f5a9b8; }
+    .sprinkle { position: absolute; z-index: 2; bottom: 131px; left: 34%; color: #e9889d; font-size: 1rem; letter-spacing: 1rem; }
+    .wish-button { position: absolute; z-index: 3; bottom: 124px; left: 50%; width: 42px; height: 67px; padding: 0; transform: translateX(-50%); border: 0; background: transparent; cursor: pointer; }
+    .candle-stick { position: absolute; bottom: 0; left: 14px; width: 14px; height: 49px; border: 2px solid #fff; border-radius: 5px 5px 2px 2px; background: repeating-linear-gradient(135deg, #f49bb0 0 6px, #fff0df 6px 12px); box-shadow: 0 2px 4px #a95a6e33; }
+    .flame { position: absolute; bottom: 51px; left: 17px; width: 10px; height: 16px; border-radius: 80% 10% 70% 50%; background: radial-gradient(ellipse at 65% 70%, #fff8af 0 20%, #ffbd51 55%, #f47e55 100%); transform: rotate(45deg); filter: drop-shadow(0 0 7px #ffb64d); animation: flicker .6s ease-in-out infinite alternate; }
+    .wish-button:hover .flame { transform: translateX(2px) rotate(55deg) scale(1.1); }
+    .cake-card.blown .flame { display: none; }.cake-card.blown .candle-stick { opacity: .65; }
+    .wish-text { min-height: 1.5em; margin: .5rem 0 0; color: #a9526c; line-height: 1.5; }
+    .lightbox { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 1.5rem; background: #4a2939dd; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+    .lightbox.show { opacity: 1; visibility: visible; }.lightbox img { max-width: min(90vw, 720px); max-height: 78vh; border: 8px solid white; border-radius: 18px; box-shadow: 0 15px 50px #0005; }
+    .close-lightbox { position: absolute; top: 1rem; right: 1rem; width: 44px; height: 44px; border: 0; border-radius: 50%; background: white; font: 1.5rem Arial, sans-serif; cursor: pointer; }
+    .confetti { position: fixed; top: -12px; z-index: 5; width: 9px; height: 13px; pointer-events: none; animation: fall 2.3s linear forwards; }
+    @keyframes bob { 50% { transform: translateY(-10px) rotate(3deg); } }
+    @keyframes float { 50% { transform: translateY(-13px) rotate(5deg); } }
+    @keyframes appear { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes pageFromRight { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes pageFromLeft { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .8; } }
+    @keyframes flicker { from { opacity: .82; scale: .94; } to { opacity: 1; scale: 1.06; } }
+    @media (max-width: 520px) { .photos { gap: .45rem; }.photos img { border-width: 3px; border-radius: 12px; }.greeting { padding-top: 2rem; }.b1 { left: 0; }.b2 { right: 0; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <section class="intro" aria-label="Birthday surprise">
+    <div>
+      <h1>A little birthday surprise…</h1>
+      <button class="gift-button" id="gift" aria-label="Open your birthday gift">🎁</button>
+      <p class="hint">Tap the gift to open it</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="pages" id="pages">
+    <section class="story-page active" id="greetingPage" aria-label="Birthday greeting">
+    <header class="greeting">
+      <button class="balloon b1" aria-label="Release a birthday balloon">🎈</button>
+      <button class="balloon b2" aria-label="Release a birthday balloon">🎈</button>
+      <button class="balloon b3" aria-label="Release a birthday balloon">🎈</button>
+      <h1>Happy Birthday, Mama!</h1>
+      <p>Today is all about celebrating you 💗</p>
+    </header>
+
+    <section class="love">
+      <button class="heart" id="heart" aria-label="Show a reason I love you">💗 Give me a reason</button>
+      <p class="reason" id="reason" aria-live="polite">Tap for a little reminder of how loved you are.</p>
+    </section>
+    </section>
+
+    <section class="story-page" id="memoriesPage" aria-label="Photo memories">
+    <h2 class="page-title">Our favorite memories 📸</h2>
+    <section class="photos" aria-label="Favorite memories">
+      <img src="1.jpg" alt="A favorite memory together" loading="lazy">
+      <img src="2.jpg" alt="Another lovely memory" loading="lazy">
+      <img src="3.jpg" alt="A special moment together" loading="lazy">
+    </section>
+    </section>
+
+    <section class="story-page" id="wishPage" aria-label="Birthday wish">
+    <section class="cake-card" aria-label="Make a birthday wish">
+      <div class="cake" aria-label="A pink birthday cake with a lit candle" role="img">
+        <div class="cake-plate"></div><div class="cake-layer bottom"></div><div class="cake-layer top"></div>
+        <div class="frosting"></div><span class="sprinkle" aria-hidden="true">• · •</span>
+        <button class="wish-button" id="wish" aria-label="Start listening, then blow out the candle">
+          <span class="flame" aria-hidden="true"></span><span class="candle-stick" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p>Make a wish, then blow out the candle 🎂</p>
+      <p class="wish-text" id="wishText" aria-live="polite">Tap the candle to turn on the microphone 🎤</p>
+    </section>
+    </section>
+
+    <section class="story-page" id="letterPage" aria-label="Birthday letter">
+    <section class="letter-section" aria-labelledby="letterTitle">
+      <h2 id="letterTitle">A little letter for you 💌</h2>
+      <div class="envelope-wrap" id="envelope">
+        <div class="envelope" aria-hidden="true"></div>
+        <article class="letter" id="birthdayLetter" aria-label="Birthday letter to Mama" aria-hidden="true">
+          <button class="letter-close" id="closeLetter" type="button" aria-label="Close the birthday letter">×</button>
+          <p>Happy birthday ma, dili pud palupig imo first born uy, abi siguro ang manghud ray nay surprise hanuuu~, Happy Happy birthday to the most beautiful young lady that gave birth to a handsome man and some other children out there charot duha ka handsome uy. Thank you ma, kay thank you lang hahaha i love you! bitaw salamat sa imong sacrifice sa amoa unta tagaan pakag taas nga life ni Lord kay para maka apas paka sa akung isa ka team nga mga anak bwahahah pero ana si pisil sauna di man daw siya mag anak, ka zyrus gyud ka mangayo ug apo hahaha</p>
+        </article>
+        <div class="envelope-pocket" aria-hidden="true"></div>
+        <div class="envelope-flap" aria-hidden="true"></div>
+        <span class="seal" aria-hidden="true">♥</span>
+        <button class="envelope-button" id="openEnvelope" aria-label="Open the birthday letter">Open your letter 💌</button>
+      </div>
+      <p class="envelope-hint" id="envelopeHint" aria-live="polite">Tap the envelope to read your birthday message</p>
+    </section>
+    </section>
+    </div>
+    <nav class="page-nav" aria-label="Birthday pages">
+      <button id="previousPage" type="button" disabled>← Back</button>
+      <span class="page-status" id="pageStatus" aria-live="polite">1 / 4</span>
+      <button id="nextPage" type="button">Next →</button>
+    </nav>
+  </main>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <button class="close-lightbox" id="closeLightbox" aria-label="Close photo">×</button>
+    <img id="lightboxImage" alt="">
+  </div>
+  <script>
+    // Replace these placeholders with your own words.
+    const reasons = ["You loved me first 💗", "You always take care of me 💕", "Because daghan kag kwarta hahahaha 💸😂"];
+    let nextReason = 0;
+
+    document.querySelector("#gift").addEventListener("click", () => {
+      document.body.classList.add("open");
+      for (let i = 0; i < 90; i++) {
+        const piece = document.createElement("i");
+        piece.className = "confetti";
+        piece.setAttribute("aria-hidden", "true");
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor = ["#f28ca5", "#ffd19d", "#c5a5e8", "#8acfc2"][i % 4];
+        piece.style.animationDelay = Math.random() * .8 + "s";
+        document.body.appendChild(piece);
+        piece.addEventListener("animationend", () => piece.remove());
+      }
+    });
+
+    const storyPages = [...document.querySelectorAll(".story-page")];
+    const previousPage = document.querySelector("#previousPage");
+    const nextPage = document.querySelector("#nextPage");
+    const pageStatus = document.querySelector("#pageStatus");
+    let currentPage = 0;
+    function showPage(index) {
+      const direction = index > currentPage ? "enter-from-right" : "enter-from-left";
+      currentPage = Math.max(0, Math.min(index, storyPages.length - 1));
+      storyPages.forEach((page, pageIndex) => {
+        page.classList.toggle("active", pageIndex === currentPage);
+        page.classList.remove("enter-from-right", "enter-from-left");
+        if (pageIndex === currentPage) page.classList.add(direction);
+        page.setAttribute("aria-hidden", String(pageIndex !== currentPage));
+      });
+      previousPage.disabled = currentPage === 0;
+      nextPage.disabled = currentPage === storyPages.length - 1;
+      pageStatus.textContent = `${currentPage + 1} / ${storyPages.length}`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    previousPage.addEventListener("click", () => showPage(currentPage - 1));
+    nextPage.addEventListener("click", () => showPage(currentPage + 1));
+
+    document.querySelector("#heart").addEventListener("click", () => {
+      document.querySelector("#reason").textContent = reasons[nextReason];
+      nextReason = (nextReason + 1) % reasons.length;
+    });
+
+    document.querySelectorAll(".balloon").forEach((balloon) => {
+      balloon.addEventListener("click", () => balloon.classList.add("released"));
+    });
+
+    const lightbox = document.querySelector("#lightbox");
+    const lightboxImage = document.querySelector("#lightboxImage");
+    document.querySelectorAll(".photos img").forEach((photo) => {
+      photo.addEventListener("click", () => {
+        lightboxImage.src = photo.src;
+        lightboxImage.alt = photo.alt;
+        lightbox.classList.add("show");
+        document.querySelector("#closeLightbox").focus();
+      });
+    });
+    const closeLightbox = () => lightbox.classList.remove("show");
+    document.querySelector("#closeLightbox").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeLightbox(); });
+
+    function toggleEnvelope() {
+      const envelope = document.querySelector("#envelope");
+      const letter = document.querySelector("#birthdayLetter");
+      const isOpen = envelope.classList.toggle("open");
+      letter.setAttribute("aria-hidden", String(!isOpen));
+      document.querySelector("#openEnvelope").setAttribute("aria-label", isOpen ? "Close the birthday letter" : "Open the birthday letter");
+      document.querySelector("#envelopeHint").textContent = isOpen ? "With all my love, your firstborn 💗 (Tap to tuck it back in)" : "Tap the envelope to read your birthday message";
+    }
+    document.querySelector("#openEnvelope").addEventListener("click", toggleEnvelope);
+    document.querySelector("#closeLetter").addEventListener("click", toggleEnvelope);
+
+    const wishButton = document.querySelector("#wish");
+    const wishText = document.querySelector("#wishText");
+    const cakeCard = document.querySelector(".cake-card");
+    let micStream;
+    let audioContext;
+    let listening = false;
+    let loudFrames = 0;
+
+    function finishWish() {
+      if (cakeCard.classList.contains("blown")) return;
+      cakeCard.classList.add("blown");
+      listening = false;
+      if (micStream) micStream.getTracks().forEach((track) => track.stop());
+      if (audioContext) audioContext.close();
+      wishButton.setAttribute("aria-label", "The candle is blown out");
+      wishText.textContent = "Surprise! You are the heart of our family. We love you more than all the stars! 💖✨";
+      for (let i = 0; i < 55; i++) {
+        const sparkle = document.createElement("i");
+        sparkle.className = "confetti";
+        sparkle.setAttribute("aria-hidden", "true");
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.backgroundColor = ["#f28ca5", "#ffd19d", "#c5a5e8", "#fff"][i % 4];
+        sparkle.style.animationDelay = Math.random() * .6 + "s";
+        document.body.appendChild(sparkle);
+        sparkle.addEventListener("animationend", () => sparkle.remove());
+      }
+    }
+
+    wishButton.addEventListener("click", async () => {
+      if (listening || cakeCard.classList.contains("mic-unavailable")) {
+        finishWish();
+        return;
+      }
+      wishText.textContent = "Listening… blow toward the microphone! 🌬️";
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const analyser = audioContext.createAnalyser();
+        analyser.fftSize = 512;
+        audioContext.createMediaStreamSource(micStream).connect(analyser);
+        const samples = new Uint8Array(analyser.fftSize);
+        listening = true;
+        wishText.textContent = "I'm listening… give the candle a big blow! 🌬️";
+        const checkForBlow = () => {
+          if (!listening) return;
+          analyser.getByteTimeDomainData(samples);
+          const volume = Math.sqrt(samples.reduce((sum, sample) => sum + ((sample - 128) / 128) ** 2, 0) / samples.length);
+          loudFrames = volume > 0.13 ? loudFrames + 1 : 0;
+          if (loudFrames >= 3) finishWish();
+          else requestAnimationFrame(checkForBlow);
+        };
+        checkForBlow();
+        window.setTimeout(() => {
+          if (listening) {
+            listening = false;
+            micStream.getTracks().forEach((track) => track.stop());
+            audioContext.close();
+            cakeCard.classList.add("mic-unavailable");
+            wishText.textContent = "Didn't catch that? Tap the candle to blow it out 💨";
+          }
+        }, 12000);
+      } catch (error) {
+        cakeCard.classList.add("mic-unavailable");
+        wishText.textContent = "Mic unavailable? Tap the candle again to blow it out 💨";
+      }
+    });
+  </script>
+</body>
+</html>
